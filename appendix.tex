@@ -20,34 +20,34 @@
 \captionsetup[subfigure]{skip=2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 
-% Lệnh chèn một cặp 2 ảnh chép tay cạnh nhau trên cùng figure
-\newcommand{\handwrittenpair}[5]{%
+% Lệnh chèn một cặp 2 ảnh chép tay cạnh nhau trên cùng figure (tùy chọn #1 truyền vào includegraphics, vd: [angle=90])
+\newcommand{\handwrittenpair}[6][]{%
     \begin{figure}[htbp]
         \centering
         \begin{subfigure}[t]{0.49\textwidth}
             \centering
             {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
-            \fbox{\includegraphics[width=\linewidth,height=0.415\textheight,keepaspectratio]{#1}}}%
-            \caption{#2}
+            \fbox{\includegraphics[#1,width=\linewidth,height=0.415\textheight,keepaspectratio]{#2}}}%
+            \caption{#3}
         \end{subfigure}
         \hfill
         \begin{subfigure}[t]{0.49\textwidth}
             \centering
             {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
-            \fbox{\includegraphics[width=\linewidth,height=0.415\textheight,keepaspectratio]{#3}}}%
-            \caption{#4}
+            \fbox{\includegraphics[#1,width=\linewidth,height=0.415\textheight,keepaspectratio]{#4}}}%
+            \caption{#5}
         \end{subfigure}
-        \caption{#5}
+        \caption{#6}
     \end{figure}
 }
 
 % Lệnh chèn 1 ảnh chép tay lẻ (dùng khi luồng có tổng số trang lẻ)
-\newcommand{\handwrittensingle}[2]{%
+\newcommand{\handwrittensingle}[3][]{%
     \begin{figure}[htbp]
         \centering
         {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
-        \fbox{\includegraphics[width=0.49\textwidth,height=0.415\textheight,keepaspectratio]{#1}}}%
-        \caption{#2}
+        \fbox{\includegraphics[#1,width=0.49\textwidth,height=0.415\textheight,keepaspectratio]{#2}}}%
+        \caption{#3}
     \end{figure}
 }
 
@@ -79,7 +79,7 @@
         \textbf{STT} & \textbf{Luồng xử lý và endpoint} & \textbf{Thành viên} & \textbf{Số trang} \\
         \midrule
         01 & Đăng ký tài khoản và kiểm định chính sách mật khẩu \newline \footnotesize\texttt{POST /api/v1/users} & \memberOneName & 8 \\
-        02 & Đăng nhập, chống brute-force và cấp phát cặp token \newline \footnotesize\texttt{POST /api/v1/auth/tokens} & \textit{Đang cập nhật} & -- \\
+        02 & Đăng nhập, chống brute-force và cấp phát cặp token \newline \footnotesize\texttt{POST /api/v1/auth/tokens} & \memberFiveName & 4 \\
         03 & Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401 \newline \footnotesize\texttt{POST /api/v1/auth/token-rotations} & \textit{Đang cập nhật} & -- \\
         04 & Hỏi đáp khoa học RAG và streaming LLM qua SSE \newline \footnotesize\texttt{POST /api/v1/rag/chat/stream} & \textit{Đang cập nhật} & -- \\
         05 & Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor \newline \footnotesize\texttt{GET /api/v1/chat-sessions} & \memberFourName & 2 \\
@@ -119,16 +119,20 @@
 
 % ------------------------------------------------------------------------------
 \section{Luồng 02: Đăng nhập, chống brute-force và cấp phát cặp token}\label{sec:app-flow-02}
-\noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/auth/tokens}}}\par\smallskip
+\noindent{\small\textbf{Thành viên thực hiện:} \memberFiveName \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/auth/tokens}}}\par\smallskip
 
-\handwrittenplaceholder{Luồng 02}
-% \handwrittenpair
-%     {assets/hand-written/<Folder>/<file_1>.jpg}{Trang 1}
-%     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
-%     {Minh chứng chép tay Luồng 02 (trang 1--2).}
+\handwrittenpair[angle=90]
+    {assets/hand-written/Hung/flow2_1.jpg}{Trang 1}
+    {assets/hand-written/Hung/flow2_2.jpg}{Trang 2}
+    {Minh chứng chép tay Luồng 02 (trang 1--2).}
+
+\handwrittenpair[angle=90]
+    {assets/hand-written/Hung/flow2_3.jpg}{Trang 3}
+    {assets/hand-written/Hung/flow2_4.jpg}{Trang 4}
+    {Minh chứng chép tay Luồng 02 (trang 3--4).}
 
 % ------------------------------------------------------------------------------
-% \clearpage
+\clearpage
 \section{Luồng 03: Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401}\label{sec:app-flow-03}
 \noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/auth/token-rotations}}}\par\smallskip
 
