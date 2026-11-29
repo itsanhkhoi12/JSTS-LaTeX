@@ -175,20 +175,27 @@
     % Style cho Flowchart 26 bước (4 giai đoạn Request-Response)
     ragstage/.style={
         rectangle, rounded corners=4pt, draw=primaryBlue!65, dashed, line width=0.8pt,
-        fill=primaryBlue!3, inner sep=7pt
+        fill=primaryBlue!3, inner xsep=8pt, inner ysep=8pt
     },
     ragstagetitle/.style={
-        font=\footnotesize\bfseries, text=primaryBlue!90!black, fill=white, inner sep=1.5pt
+        font=\footnotesize\bfseries, text=primaryBlue!90!black, fill=white,
+        draw=primaryBlue!45, rounded corners=2pt, line width=0.5pt,
+        inner xsep=5pt, inner ysep=2pt
+    },
+    raghttp/.style={
+        font=\scriptsize\bfseries, text=primaryBlue!90!black, fill=white,
+        draw=primaryBlue!35, rounded corners=2pt, line width=0.45pt,
+        inner xsep=4pt, inner ysep=1.8pt
     },
     ragstep/.style={
         rectangle, rounded corners=2.5pt, draw=primaryBlue, fill=primaryBlue!5,
-        line width=0.65pt, text width=5.2cm, minimum height=0.92cm,
-        align=center, font=\scriptsize, inner sep=3.2pt
+        line width=0.65pt, text width=5.35cm, minimum height=1.15cm,
+        align=center, font=\scriptsize, inner sep=3.5pt
     },
     ragstepdb/.style={
-        cylinder, shape border rotate=90, aspect=0.11, draw=primaryBlue!85!black, fill=primaryBlue!12,
-        line width=0.7pt, text width=4.8cm, minimum height=0.82cm,
-        align=center, font=\scriptsize, inner sep=2.5pt
+        cylinder, shape border rotate=90, aspect=0.10, draw=primaryBlue!85!black, fill=primaryBlue!12,
+        line width=0.7pt, text width=4.95cm, minimum height=1.10cm,
+        align=center, font=\scriptsize, inner sep=3pt
     },
     % Style cho Sequence Diagram đầu-cuối
     ragseqactor/.style={
