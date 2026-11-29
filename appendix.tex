@@ -80,11 +80,11 @@
         \midrule
         01 & Đăng ký tài khoản và kiểm định chính sách mật khẩu \newline \footnotesize\texttt{POST /api/v1/users} & \memberOneName & 8 \\
         02 & Đăng nhập, chống brute-force và cấp phát cặp token \newline \footnotesize\texttt{POST /api/v1/auth/tokens} & \memberFiveName & 4 \\
-        03 & Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401 \newline \footnotesize\texttt{POST /api/v1/auth/token-rotations} & \textit{Đang cập nhật} & -- \\
+        03 & Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401 \newline \footnotesize\texttt{POST /api/v1/auth/token-rotations} & \memberThreeName & 4 \\
         04 & Hỏi đáp khoa học RAG và streaming LLM qua SSE \newline \footnotesize\texttt{POST /api/v1/rag/chat/stream} & \memberTwoName & 11 \\
         05 & Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor \newline \footnotesize\texttt{GET /api/v1/chat-sessions} & \memberFourName & 2 \\
-        06 & Đổi tên và xóa mềm idempotent phiên chat \newline \footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id} & \textit{Đang cập nhật} & -- \\
-        07 & Đối chiếu trích dẫn và tra cứu bài báo khoa học \newline \footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...} & \textit{Đang cập nhật} & -- \\
+        06 & Đổi tên và xóa mềm idempotent phiên chat \newline \footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id} & \memberThreeName & 3 \\
+        07 & Đối chiếu trích dẫn và tra cứu bài báo khoa học \newline \footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...} & \memberThreeName & 3 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -134,13 +134,17 @@
 % ------------------------------------------------------------------------------
 \clearpage
 \section{Luồng 03: Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401}\label{sec:app-flow-03}
-\noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/auth/token-rotations}}}\par\smallskip
+\noindent{\small\textbf{Thành viên thực hiện:} \memberThreeName \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/auth/token-rotations}}}\par\smallskip
 
-\handwrittenplaceholder{Luồng 03}
-% \handwrittenpair
-%     {assets/hand-written/<Folder>/<file_1>.jpg}{Trang 1}
-%     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
-%     {Minh chứng chép tay Luồng 03 (trang 1--2).}
+\handwrittenpair
+    {assets/hand-written/Minh/flow3_1.jpg}{Trang 1}
+    {assets/hand-written/Minh/flow3_2.jpg}{Trang 2}
+    {Minh chứng chép tay Luồng 03 (trang 1--2).}
+
+\handwrittenpair
+    {assets/hand-written/Minh/flow3_3.jpg}{Trang 3}
+    {assets/hand-written/Minh/flow3_4.jpg}{Trang 4}
+    {Minh chứng chép tay Luồng 03 (trang 3--4).}
 
 % ------------------------------------------------------------------------------
 \clearpage
@@ -189,24 +193,30 @@
 % ------------------------------------------------------------------------------
 \clearpage
 \section{Luồng 06: Đổi tên và xóa mềm idempotent phiên chat}\label{sec:app-flow-06}
-\noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id}}}\par\smallskip
+\noindent{\small\textbf{Thành viên thực hiện:} \memberThreeName \hfill \textbf{Endpoint:} {\footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id}}}\par\smallskip
 
-\handwrittenplaceholder{Luồng 06}
-% \handwrittenpair
-%     {assets/hand-written/<Folder>/<file_1>.jpg}{Trang 1}
-%     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
-%     {Minh chứng chép tay Luồng 06 (trang 1--2).}
+\handwrittenpair
+    {assets/hand-written/Minh/flow6_1.jpg}{Trang 1}
+    {assets/hand-written/Minh/flow6_2.jpg}{Trang 2}
+    {Minh chứng chép tay Luồng 06 (trang 1--2).}
+
+\handwrittensingle
+    {assets/hand-written/Minh/flow6_3.jpg}
+    {Minh chứng chép tay Luồng 06 (trang 3).}
 
 % ------------------------------------------------------------------------------
-% \clearpage
+\clearpage
 \section{Luồng 07: Đối chiếu trích dẫn và tra cứu bài báo khoa học}\label{sec:app-flow-07}
-\noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...}}}\par\smallskip
+\noindent{\small\textbf{Thành viên thực hiện:} \memberThreeName \hfill \textbf{Endpoint:} {\footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...}}}\par\smallskip
 
-\handwrittenplaceholder{Luồng 07}
-% \handwrittenpair
-%     {assets/hand-written/<Folder>/<file_1>.jpg}{Trang 1}
-%     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
-%     {Minh chứng chép tay Luồng 07 (trang 1--2).}
+\handwrittenpair
+    {assets/hand-written/Minh/flow7_1.jpg}{Trang 1}
+    {assets/hand-written/Minh/flow7_2.jpg}{Trang 2}
+    {Minh chứng chép tay Luồng 07 (trang 1--2).}
+
+\handwrittensingle
+    {assets/hand-written/Minh/flow7_3.jpg}
+    {Minh chứng chép tay Luồng 07 (trang 3).}
 
 % ==============================================================================
 % PHỤ LỤC B: MÃ NGUỒN HỆ THỐNG TRÊN GITHUB
