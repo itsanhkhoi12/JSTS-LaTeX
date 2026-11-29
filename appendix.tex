@@ -81,7 +81,7 @@
         01 & Đăng ký tài khoản và kiểm định chính sách mật khẩu \newline \footnotesize\texttt{POST /api/v1/users} & \memberOneName & 8 \\
         02 & Đăng nhập, chống brute-force và cấp phát cặp token \newline \footnotesize\texttt{POST /api/v1/auth/tokens} & \memberFiveName & 4 \\
         03 & Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401 \newline \footnotesize\texttt{POST /api/v1/auth/token-rotations} & \textit{Đang cập nhật} & -- \\
-        04 & Hỏi đáp khoa học RAG và streaming LLM qua SSE \newline \footnotesize\texttt{POST /api/v1/rag/chat/stream} & \textit{Đang cập nhật} & -- \\
+        04 & Hỏi đáp khoa học RAG và streaming LLM qua SSE \newline \footnotesize\texttt{POST /api/v1/rag/chat/stream} & \memberTwoName & 11 \\
         05 & Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor \newline \footnotesize\texttt{GET /api/v1/chat-sessions} & \memberFourName & 2 \\
         06 & Đổi tên và xóa mềm idempotent phiên chat \newline \footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id} & \textit{Đang cập nhật} & -- \\
         07 & Đối chiếu trích dẫn và tra cứu bài báo khoa học \newline \footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...} & \textit{Đang cập nhật} & -- \\
@@ -143,15 +143,38 @@
 %     {Minh chứng chép tay Luồng 03 (trang 1--2).}
 
 % ------------------------------------------------------------------------------
-% \clearpage
+\clearpage
 \section{Luồng 04: Hỏi đáp khoa học RAG và streaming LLM qua SSE}\label{sec:app-flow-04}
-\noindent{\small\textbf{Thành viên thực hiện:} \textit{Đang cập nhật} \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/rag/chat/stream}}}\par\smallskip
+\noindent{\small\textbf{Thành viên thực hiện:} \memberTwoName \hfill \textbf{Endpoint:} {\footnotesize\texttt{POST /api/v1/rag/chat/stream}}}\par\smallskip
 
-\handwrittenplaceholder{Luồng 04}
-% \handwrittenpair
-%     {assets/hand-written/<Folder>/<file_1>.jpg}{Trang 1}
-%     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
-%     {Minh chứng chép tay Luồng 04 (trang 1--2).}
+\handwrittenpair
+    {assets/hand-written/Manh/flow4_1.jpg}{Trang 1}
+    {assets/hand-written/Manh/flow4_2.jpg}{Trang 2}
+    {Minh chứng chép tay Luồng 04 (trang 1--2).}
+
+\handwrittenpair
+    {assets/hand-written/Manh/flow4_3.jpg}{Trang 3}
+    {assets/hand-written/Manh/flow4_4.jpg}{Trang 4}
+    {Minh chứng chép tay Luồng 04 (trang 3--4).}
+
+\handwrittenpair
+    {assets/hand-written/Manh/flow4_5.jpg}{Trang 5}
+    {assets/hand-written/Manh/flow4_6.jpg}{Trang 6}
+    {Minh chứng chép tay Luồng 04 (trang 5--6).}
+
+\handwrittenpair
+    {assets/hand-written/Manh/flow4_7.jpg}{Trang 7}
+    {assets/hand-written/Manh/flow4_8.jpg}{Trang 8}
+    {Minh chứng chép tay Luồng 04 (trang 7--8).}
+
+\handwrittenpair
+    {assets/hand-written/Manh/flow4_9.jpg}{Trang 9}
+    {assets/hand-written/Manh/flow4_10.jpg}{Trang 10}
+    {Minh chứng chép tay Luồng 04 (trang 9--10).}
+
+\handwrittensingle
+    {assets/hand-written/Manh/flow4_11.jpg}
+    {Minh chứng chép tay Luồng 04 (trang 11).}
 
 % ------------------------------------------------------------------------------
 \clearpage
