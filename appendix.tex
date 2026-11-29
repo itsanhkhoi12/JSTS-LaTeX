@@ -185,4 +185,38 @@
 %     {assets/hand-written/<Folder>/<file_2>.jpg}{Trang 2}
 %     {Minh chứng chép tay Luồng 07 (trang 1--2).}
 
+% ==============================================================================
+% PHỤ LỤC B: MÃ NGUỒN HỆ THỐNG TRÊN GITHUB
+% ==============================================================================
+\chapter{Mã nguồn hệ thống trên GitHub}\label{app:github-repo}
+
+Toàn bộ mã nguồn của dự án được tổ chức theo cấu trúc monorepo TypeScript -- bao gồm dịch vụ backend NestJS, giao diện người dùng React/Three.js, quy trình tiền xử lý dữ liệu học thuật và bộ kịch bản kiểm thử tự động -- được lưu trữ và quản lý phiên bản tập trung trên GitHub. Người đọc có thể quét mã QR tại Hình~\ref{fig:app-github-qr} hoặc truy cập trực tiếp đường dẫn bên dưới để tra cứu mã nguồn, cấu hình môi trường và tài liệu hướng dẫn triển khai chi tiết.
+
+\vspace{8pt}
+\captionsetup[figure]{list=no, skip=8pt}
+\begin{figure}[H]
+    \centering
+    \begin{tcolorbox}[
+        nobeforeafter,
+        width=0.76\textwidth,
+        colback=codeBackground,
+        colframe=codeBorder,
+        arc=4pt,
+        boxrule=0.6pt,
+        top=14pt,
+        bottom=14pt,
+        left=14pt,
+        right=14pt
+    ]
+        \centering
+        {\setlength{\fboxsep}{6pt}\setlength{\fboxrule}{0.5pt}%
+        \fcolorbox{codeBorder}{white}{\includegraphics[width=0.46\linewidth]{assets/qr.png}}}%
+        \par\medskip
+        {\small\textbf{Kho lưu trữ GitHub:}}\\[3pt]
+        \href{https://github.com/QuangManhAI/RAG_TS}{\texttt{https://github.com/QuangManhAI/RAG\_TS}}
+    \end{tcolorbox}
+    \caption{Mã QR và liên kết truy cập kho lưu trữ mã nguồn hệ thống trên GitHub.}
+    \label{fig:app-github-qr}
+\end{figure}
+
 \endgroup
