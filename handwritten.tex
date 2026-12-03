@@ -1,0 +1,263 @@
+% ==============================================================================
+% MINH CHỨNG PHÂN TÍCH CHÉP TAY CÁC LUỒNG XỬ LÝ HỆ THỐNG (STANDALONE A4 PDF)
+% ==============================================================================
+% Biên dịch: ./scripts/compile.sh handwritten  (hoặc ./scripts/compile.sh)
+% Đầu ra:    build/handwritten.pdf
+% ==============================================================================
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[vietnamese]{babel}
+\usepackage{fontspec}
+
+\setmainfont{SVN-Times New Roman 2}[
+    Path           = fonts/,
+    Extension      = .ttf,
+    UprightFont    = *,
+    BoldFont       = * bold,
+    ItalicFont     = * italic,
+    BoldItalicFont = * bold italic
+]
+
+\IfFileExists{fonts/dejavu-sans-mono.book.ttf}{%
+    \setmonofont{dejavu-sans-mono}[
+        Path           = fonts/,
+        Extension      = .ttf,
+        UprightFont    = *.book,
+        BoldFont       = *.bold,
+        ItalicFont     = *.oblique,
+        BoldItalicFont = *.bold-oblique,
+        Scale          = 0.9
+    ]%
+}{%
+    \IfFontExistsTF{DejaVu Sans Mono}{%
+        \setmonofont{DejaVu Sans Mono}[Scale=0.9]%
+    }{}%
+}
+
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=8mm,
+    bottom=13mm,
+    left=8mm,
+    right=8mm,
+    footskip=6.5mm
+}
+
+% Nạp thông tin tên thành viên từ metadata.tex (đã gitignore)
+\IfFileExists{metadata.tex}{%
+    \input{metadata.tex}%
+}{%
+    \IfFileExists{metadata.example.tex}{%
+        \input{metadata.example.tex}%
+    }{}%
+}
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{plain}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\definecolor{primaryBlue}{RGB}{0, 72, 144}
+\definecolor{codeBorder}{RGB}{220, 224, 230}
+
+\hypersetup{
+    unicode=true,
+    colorlinks=true,
+    linkcolor=primaryBlue,
+    urlcolor=primaryBlue,
+    bookmarksnumbered=true,
+    pdfstartview={FitH}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% Trang đầu của một luồng: tiêu đề mục luồng + thành viên thực hiện + tờ ảnh thứ nhất
+% Cú pháp: \flowfirstpage[tùy chọn includegraphics]{label}{Tiêu đề luồng}{Thành viên}{Endpoint}{Đường dẫn ảnh}
+\newcommand{\flowfirstpage}[6][]{%
+    \clearpage
+    \phantomsection\label{#2}%
+    \pdfbookmark[1]{#3}{#2}%
+    {\large\bfseries #3}\par\vspace{2pt}%
+    {\small\textbf{Thành viên thực hiện:} #4 \hfill \textbf{Endpoint:} {\footnotesize\texttt{#5}}}\par
+    \vspace{3pt}{\color{codeBorder}\hrule height 0.5pt}\vspace{3pt}%
+    \vspace*{\fill}%
+    \begin{center}%
+        {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
+        \fbox{\includegraphics[#1,width=0.99\textwidth,height=0.89\textheight,keepaspectratio]{#6}}}%
+    \end{center}%
+    \vspace*{\fill}%
+}
+
+% Các trang tiếp theo của luồng: 1 trang / 1 tờ ảnh lấp gần kín trang A4
+% Cú pháp: \flownextpage[tùy chọn includegraphics]{Đường dẫn ảnh}
+\newcommand{\flownextpage}[2][]{%
+    \clearpage
+    \vspace*{\fill}%
+    \begin{center}%
+        {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
+        \fbox{\includegraphics[#1,width=0.99\textwidth,height=0.965\textheight,keepaspectratio]{#2}}}%
+    \end{center}%
+    \vspace*{\fill}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG 1: BẢNG TỔNG HỢP MINH CHỨNG & THÀNH VIÊN THỰC HIỆN
+% ==============================================================================
+\phantomsection\label{sec:summary-table}
+\pdfbookmark[1]{Bảng phân công minh chứng chép tay}{sec:summary-table}
+
+\vspace*{4mm}
+{\Large\bfseries Bảng tổng hợp minh chứng chép tay các luồng xử lý hệ thống}\par
+\vspace{4mm}
+
+{\setstretch{1.25}%
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.4cm} c c}
+    \toprule
+    \textbf{STT} & \textbf{Luồng xử lý và endpoint} & \textbf{Thành viên thực hiện} & \textbf{Số tờ} & \textbf{Trang} \\
+    \midrule
+    01 & \hyperref[sec:hw-flow-01]{Đăng ký tài khoản và kiểm định chính sách mật khẩu} \newline \footnotesize\texttt{POST /api/v1/users} & \memberOneName & 8 & \pageref{sec:hw-flow-01} \\
+    \addlinespace[4pt]
+    02 & \hyperref[sec:hw-flow-02]{Đăng nhập, chống brute-force và cấp phát cặp token} \newline \footnotesize\texttt{POST /api/v1/auth/tokens} & \memberFiveName & 3 & \pageref{sec:hw-flow-02} \\
+    \addlinespace[4pt]
+    03 & \hyperref[sec:hw-flow-03]{Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401} \newline \footnotesize\texttt{POST /api/v1/auth/token-rotations} & \memberThreeName & 4 & \pageref{sec:hw-flow-03} \\
+    \addlinespace[4pt]
+    04 & \hyperref[sec:hw-flow-04]{Hỏi đáp khoa học RAG và streaming LLM qua SSE} \newline \footnotesize\texttt{POST /api/v1/rag/chat/stream} & \memberTwoName & 11 & \pageref{sec:hw-flow-04} \\
+    \addlinespace[4pt]
+    05 & \hyperref[sec:hw-flow-05]{Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor} \newline \footnotesize\texttt{GET /api/v1/chat-sessions} & \memberFourName & 2 & \pageref{sec:hw-flow-05} \\
+    \addlinespace[4pt]
+    06 & \hyperref[sec:hw-flow-06]{Đổi tên và xóa mềm idempotent phiên chat} \newline \footnotesize\texttt{PATCH, DELETE /api/v1/chat-sessions/:id} & \memberThreeName & 3 & \pageref{sec:hw-flow-06} \\
+    \addlinespace[4pt]
+    07 & \hyperref[sec:hw-flow-07]{Đối chiếu trích dẫn và tra cứu bài báo khoa học} \newline \footnotesize\texttt{GET /api/v1/papers/:paper\_id, ?ids=...} & \memberThreeName & 3 & \pageref{sec:hw-flow-07} \\
+    \midrule
+    \multicolumn{3}{r}{\textbf{Tổng số tờ minh chứng chép tay}} & \textbf{34} & -- \\
+    \bottomrule
+\end{tabularx}%
+}
+
+% ==============================================================================
+% LUỒNG 01 (8 TỜ)
+% ==============================================================================
+\flowfirstpage
+    {sec:hw-flow-01}
+    {Luồng 01: Đăng ký tài khoản và kiểm định chính sách mật khẩu}
+    {\memberOneName}
+    {POST /api/v1/users}
+    {assets/hand-written/Vuong/user_registration_flow_1.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_2.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_3.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_4.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_5.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_6.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_7.jpg}
+\flownextpage{assets/hand-written/Vuong/user_registration_flow_8.jpg}
+
+% ==============================================================================
+% LUỒNG 02 (3 TỜ — tờ 1 có EXIF Orientation 8 -> angle=90; tờ 2 & 3 đã thẳng đứng)
+% ==============================================================================
+\flowfirstpage[angle=90]
+    {sec:hw-flow-02}
+    {Luồng 02: Đăng nhập, chống brute-force và cấp phát cặp token}
+    {\memberFiveName}
+    {POST /api/v1/auth/tokens}
+    {assets/hand-written/Hung/flow2_1.jpg}
+\flownextpage{assets/hand-written/Hung/flow2_2.jpg}
+\flownextpage{assets/hand-written/Hung/flow2_3.jpg}
+
+% ==============================================================================
+% LUỒNG 03 (4 TỜ)
+% ==============================================================================
+\flowfirstpage
+    {sec:hw-flow-03}
+    {Luồng 03: Tự động xoay vòng refresh token 1-RTT và phát hiện replay khi gặp 401}
+    {\memberThreeName}
+    {POST /api/v1/auth/token-rotations}
+    {assets/hand-written/Minh/flow3_1.jpg}
+\flownextpage{assets/hand-written/Minh/flow3_2.jpg}
+\flownextpage{assets/hand-written/Minh/flow3_3.jpg}
+\flownextpage{assets/hand-written/Minh/flow3_4.jpg}
+
+% ==============================================================================
+% LUỒNG 04 (11 TỜ)
+% ==============================================================================
+\flowfirstpage
+    {sec:hw-flow-04}
+    {Luồng 04: Hỏi đáp khoa học RAG và streaming LLM qua SSE}
+    {\memberTwoName}
+    {POST /api/v1/rag/chat/stream}
+    {assets/hand-written/Manh/flow4_1.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_2.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_3.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_4.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_5.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_6.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_7.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_8.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_9.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_10.jpg}
+\flownextpage{assets/hand-written/Manh/flow4_11.jpg}
+
+% ==============================================================================
+% LUỒNG 05 (2 TỜ — Mở rộng sát mép A4 tối đa để đọc rõ bảng 5 cột chữ nhỏ)
+% ==============================================================================
+\newgeometry{top=3mm, bottom=8.5mm, left=2mm, right=2mm, footskip=4.5mm}
+\phantomsection\label{sec:hw-flow-05}%
+\pdfbookmark[1]{Luồng 05: Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor}{sec:hw-flow-05}%
+{\normalsize\bfseries Luồng 05: Đồng bộ lịch sử hội thoại offline-first và phân trang UUIDv7 cursor}\par\vspace{1pt}%
+{\footnotesize\textbf{Thành viên thực hiện:} \memberFourName \hfill \textbf{Endpoint:} \texttt{GET /api/v1/chat-sessions}}\par
+\vspace{2pt}{\color{codeBorder}\hrule height 0.4pt}\vspace{2pt}%
+\vfill
+{\centering\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
+\fbox{\includegraphics[trim=0 46bp 0 0,clip,width=0.995\textwidth,height=0.935\textheight]{assets/hand-written/Khoi/05_chat_history_sync_flow_01.jpg}}\par}%
+\vfill
+
+\clearpage
+\vspace*{\fill}%
+{\centering\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\color{codeBorder}%
+\fbox{\includegraphics[trim=0 122bp 0 0,clip,width=0.995\textwidth,height=0.975\textheight]{assets/hand-written/Khoi/05_chat_history_sync_flow_02.jpg}}\par}%
+\vspace*{\fill}%
+\restoregeometry
+
+% ==============================================================================
+% LUỒNG 06 (3 TỜ)
+% ==============================================================================
+\flowfirstpage
+    {sec:hw-flow-06}
+    {Luồng 06: Đổi tên và xóa mềm idempotent phiên chat}
+    {\memberThreeName}
+    {PATCH, DELETE /api/v1/chat-sessions/:id}
+    {assets/hand-written/Minh/flow6_1.jpg}
+\flownextpage{assets/hand-written/Minh/flow6_2.jpg}
+\flownextpage{assets/hand-written/Minh/flow6_3.jpg}
+
+% ==============================================================================
+% LUỒNG 07 (3 TỜ)
+% ==============================================================================
+\flowfirstpage
+    {sec:hw-flow-07}
+    {Luồng 07: Đối chiếu trích dẫn và tra cứu bài báo khoa học}
+    {\memberThreeName}
+    {GET /api/v1/papers/:paper\_id, ?ids=...}
+    {assets/hand-written/Minh/flow7_1.jpg}
+\flownextpage{assets/hand-written/Minh/flow7_2.jpg}
+\flownextpage{assets/hand-written/Minh/flow7_3.jpg}
+
+\end{document}
